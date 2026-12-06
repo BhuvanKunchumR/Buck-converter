@@ -23,3 +23,5 @@ Design and SPICE transient simulation of a 100 kHz, 12V-to-5V, 1A Continuous Con
 2. Click **Run** to execute the 5 ms transient simulation.
 3. Plot `V(out)` to inspect startup settling and steady-state output ripple, and `I(L1)` to verify Continuous Conduction Mode (CCM).
 4. Press `Ctrl + L` to view the SPICE Error Log containing the automated `.meas` results (`Vout_avg`, `Vout_ripple`, `Iload_avg`).
+## Simulation Results
+![Buck Converter Waveform](images/waveform.png)
