@@ -1,1 +1,26 @@
+* 12V to 5V 1A DC-DC Buck Converter
 
+Vin in 0 DC 12
+Vpwm ctrl 0 PULSE(0 5 0 10n 10n 4.37u 10u)
+
+S1 in sw ctrl 0 MYSW
+D1 0 sw D_SCHOTTKY
+
+L1 sw n_l 100u
+Rdcr n_l out 0.05
+
+Resr out n_c 0.02
+C1 n_c 0 100u
+
+Rload out 0 5
+
+.model MYSW SW(Ron=0.05 Roff=1Meg Vt=2.5 Vh=0)
+.model D_SCHOTTKY D(Is=1e-6 N=1.05 Rs=0.05)
+
+.tran 0 5m 0 100n
+
+.meas TRAN Vout_avg AVG V(out) FROM 3m TO 5m
+.meas TRAN Vout_ripple PP V(out) FROM 3m TO 5m
+.meas TRAN Iload_avg AVG I(Rload) FROM 3m TO 5m
+
+.end
